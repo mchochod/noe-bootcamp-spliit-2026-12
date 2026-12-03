@@ -1,5 +1,8 @@
 import { RecentGroupListCard } from '@/app/groups/recent-group-list-card'
-import { getArchivedGroups } from '@/app/groups/recent-groups-helpers'
+import {
+  archiveGroup,
+  getArchivedGroups,
+} from '@/app/groups/recent-groups-helpers'
 import '@testing-library/jest-dom'
 import { fireEvent, render, screen } from '@testing-library/react'
 
@@ -48,7 +51,7 @@ describe('RecentGroupListCard archive action', () => {
   })
 
   it('refreshes the list after unarchiving a group', () => {
-    localStorage.setItem('archivedGroups', JSON.stringify([group.id]))
+    archiveGroup(group.id)
     const refresh = renderCard(true)
     clickMenuItem('unarchive')
     expect(getArchivedGroups()).not.toContain(group.id)
