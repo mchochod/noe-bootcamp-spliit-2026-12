@@ -352,6 +352,8 @@ export async function getGroupExpenses(
 ) {
   await createRecurringExpenses()
 
+  const contains = { contains: options?.filter, mode: 'insensitive' as const }
+
   return prisma.expense.findMany({
     select: {
       amount: true,
@@ -377,10 +379,7 @@ export async function getGroupExpenses(
     where: {
       groupId,
       OR: options?.filter
-        ? [
-            { title: { contains: options.filter, mode: 'insensitive' } },
-            { notes: { contains: options.filter, mode: 'insensitive' } },
-          ]
+        ? [{ title: contains }, { notes: contains }]
         : undefined,
     },
     orderBy: [{ expenseDate: 'desc' }, { createdAt: 'desc' }],
