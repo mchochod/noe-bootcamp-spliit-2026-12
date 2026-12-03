@@ -1,6 +1,7 @@
 'use client'
 import { AddGroupByUrlButton } from '@/app/groups/add-group-by-url-button'
 import {
+  GroupCreationDate,
   RecentGroups,
   getArchivedGroups,
   getRecentGroups,
@@ -42,7 +43,7 @@ function sortGroups({
   archivedGroups,
 }: {
   groups: RecentGroups
-  groupDetails: { id: string; createdAt: string }[]
+  groupDetails: GroupCreationDate[]
   starredGroups: string[]
   archivedGroups: string[]
 }) {
