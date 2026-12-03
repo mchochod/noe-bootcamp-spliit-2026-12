@@ -254,10 +254,12 @@ function useMyBalances(groups: RecentGroups): Map<string, MyBalance> {
 
   const myBalances = new Map<string, MyBalance>()
   for (const { groupId } of activeUserGroups ?? []) {
-    const balance = data?.balances.find((b) => b.groupId === groupId)
     if (!data) {
       myBalances.set(groupId, { status: 'loading' })
-    } else if (balance) {
+      continue
+    }
+    const balance = data.balances.find((b) => b.groupId === groupId)
+    if (balance) {
       myBalances.set(groupId, {
         status: 'known',
         amount: balance.amount,

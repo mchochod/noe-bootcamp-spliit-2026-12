@@ -84,7 +84,7 @@ test('shows no balance in a group where you have not said who you are', async ({
   await page.goto('/groups')
 
   const card = groupCard(page, name)
-  // The participant count only appears once the group details have loaded.
-  await expect(card).toContainText('2')
+  // The participant count only exists once the group details have loaded.
+  await expect(card.getByTestId('participant-count')).toHaveText('2')
   await expect(card).not.toContainText(/owe|settled/)
 })
