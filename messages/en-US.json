@@ -157,7 +157,7 @@
     }
   },
   "ExpenseForm": {
-    "you": "{name} (you)",
+    "activeUserLabel": "{name} (you)",
     "Income": {
       "create": "Create income",
       "edit": "Edit income",

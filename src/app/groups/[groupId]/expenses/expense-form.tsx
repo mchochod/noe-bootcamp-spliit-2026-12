@@ -306,6 +306,8 @@ export function ExpenseForm({
   })
   const [isCategoryLoading, setCategoryLoading] = useState(false)
   const activeUserId = useActiveUser(group.id)
+  const participantLabel = (id: string, name: string) =>
+    id === activeUserId ? t('activeUserLabel', { name }) : name
   const sendEvent = useAnalytics()
 
   const submit = async (values: ExpenseFormValues) => {
@@ -963,7 +965,7 @@ export function ExpenseForm({
                     <SelectContent>
                       {group.participants.map(({ id, name }) => (
                         <SelectItem key={id} value={id}>
-                          {id === activeUserId ? t('you', { name }) : name}
+                          {participantLabel(id, name)}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -1141,9 +1143,7 @@ export function ExpenseForm({
                                 />
                               </FormControl>
                               <FormLabel className="text-sm font-normal flex-1">
-                                {id === activeUserId
-                                  ? t('you', { name })
-                                  : name}
+                                {participantLabel(id, name)}
                                 {isSelected &&
                                   !form.watch('isReimbursement') && (
                                     <span className="text-muted-foreground ml-2">
