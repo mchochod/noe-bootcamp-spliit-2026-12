@@ -3,15 +3,15 @@ import fr from '../../messages/fr-FR.json'
 
 describe('fr-FR messages', () => {
   it('translates every string of the global balance card', () => {
-    const enKeys = Object.keys(en.Groups.GlobalBalance).sort()
+    // Cast so that a missing block fails the assertion instead of the type check.
     const frBlock = (fr.Groups as Record<string, unknown>).GlobalBalance as
       Record<string, string> | undefined
 
-    expect(Object.keys(frBlock ?? {}).sort()).toEqual(enKeys)
-    for (const key of enKeys) {
-      expect(frBlock?.[key]).not.toEqual(
-        en.Groups.GlobalBalance[key as keyof typeof en.Groups.GlobalBalance],
-      )
+    expect(Object.keys(frBlock ?? {}).sort()).toEqual(
+      Object.keys(en.Groups.GlobalBalance).sort(),
+    )
+    for (const [key, enValue] of Object.entries(en.Groups.GlobalBalance)) {
+      expect(frBlock?.[key]).not.toEqual(enValue)
     }
   })
 })
