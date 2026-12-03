@@ -15,6 +15,8 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useToast } from '@/components/ui/use-toast'
+import { Currency } from '@/lib/currency'
+import { cn, formatCurrency } from '@/lib/utils'
 import { AppRouterOutput } from '@/trpc/routers/_app'
 import { StarFilledIcon } from '@radix-ui/react-icons'
 import { Calendar, MoreHorizontal, Star, Users } from 'lucide-react'
@@ -22,15 +24,25 @@ import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 
+/**
+ * The user's balance in one group. Absent when they have not said who they are
+ * in it, since there is then nobody to compute a balance for.
+ */
+export type MyBalance =
+  | { status: 'loading' }
+  | { status: 'known'; amount: number; currency: Currency }
+
 export function RecentGroupListCard({
   group,
   groupDetail,
+  myBalance,
   isStarred,
   isArchived,
   refreshGroupsFromStorage,
 }: {
   group: RecentGroup
   groupDetail?: AppRouterOutput['groups']['list']['groups'][number]
+  myBalance?: MyBalance
   isStarred: boolean
   isArchived: boolean
   refreshGroupsFromStorage: () => void
@@ -138,6 +150,7 @@ export function RecentGroupListCard({
                 </DropdownMenu>
               </span>
             </div>
+            {myBalance && <MyBalanceLine balance={myBalance} />}
             <div className="text-muted-foreground font-normal text-xs">
               {groupDetail ? (
                 <div className="w-full flex items-center justify-between">
@@ -168,5 +181,38 @@ export function RecentGroupListCard({
         </div>
       </Button>
     </li>
+  )
+}
+
+function MyBalanceLine({ balance }: { balance: MyBalance }) {
+  const locale = useLocale()
+  const t = useTranslations('Groups.MyBalance')
+
+  if (balance.status === 'loading') {
+    return <Skeleton className="h-4 w-32 rounded-full" />
+  }
+
+  const { amount, currency } = balance
+  // Settled groups say so: a blank line would read as still loading.
+  if (amount === 0) {
+    return (
+      <p className="text-muted-foreground font-normal text-sm">
+        {t('settled')}
+      </p>
+    )
+  }
+
+  const formatted = formatCurrency(currency, Math.abs(amount), locale)
+  return (
+    <p
+      className={cn(
+        'font-normal text-sm',
+        amount > 0 ? 'text-green-600' : 'text-red-600',
+      )}
+    >
+      {amount > 0
+        ? t('owedToYou', { amount: formatted })
+        : t('youOwe', { amount: formatted })}
+    </p>
   )
 }

@@ -59,6 +59,11 @@
       "demo": "Charger les groupes de démo",
       "demoFailed": "Échec du chargement. La base tourne-t-elle ?"
     },
+    "MyBalance": {
+      "owedToYou": "On vous doit {amount}",
+      "youOwe": "Vous devez {amount}",
+      "settled": "Tout est réglé"
+    },
     "recent": "Groupes récents",
     "starred": "Groupes favoris",
     "archived": "Groupes archivés",

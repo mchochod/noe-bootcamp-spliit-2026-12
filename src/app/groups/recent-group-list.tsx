@@ -10,15 +10,20 @@ import {
 } from '@/app/groups/recent-groups-helpers'
 import { Button } from '@/components/ui/button'
 import { getGroups } from '@/lib/api'
+import { getCurrencyFromGroup } from '@/lib/utils'
 import { trpc } from '@/trpc/client'
 import { AppRouterOutput } from '@/trpc/routers/_app'
 import { Loader2 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { PropsWithChildren, useEffect, useState } from 'react'
+import {
+  useActiveUserBalances,
+  useActiveUserGroups,
+} from './active-user-balances'
 import { loadDemoGroups } from './demo-groups'
 import { GlobalBalanceCard } from './global-balance-card'
-import { RecentGroupListCard } from './recent-group-list-card'
+import { MyBalance, RecentGroupListCard } from './recent-group-list-card'
 
 export type RecentGroupsState =
   | { status: 'pending' }
@@ -112,6 +117,7 @@ function RecentGroupList_({
   const { data, isLoading } = trpc.groups.list.useQuery({
     groupIds: groups.map((group) => group.id),
   })
+  const myBalances = useMyBalances(groups)
 
   if (isLoading || !data) {
     return (
@@ -158,6 +164,7 @@ function RecentGroupList_({
           <GroupList
             groups={starredGroupInfo}
             groupDetails={data.groups}
+            myBalances={myBalances}
             archivedGroups={archivedGroups}
             starredGroups={starredGroups}
             refreshGroupsFromStorage={refreshGroupsFromStorage}
@@ -171,6 +178,7 @@ function RecentGroupList_({
           <GroupList
             groups={groupInfo}
             groupDetails={data.groups}
+            myBalances={myBalances}
             archivedGroups={archivedGroups}
             starredGroups={starredGroups}
             refreshGroupsFromStorage={refreshGroupsFromStorage}
@@ -185,6 +193,7 @@ function RecentGroupList_({
             <GroupList
               groups={archivedGroupInfo}
               groupDetails={data.groups}
+              myBalances={myBalances}
               archivedGroups={archivedGroups}
               starredGroups={starredGroups}
               refreshGroupsFromStorage={refreshGroupsFromStorage}
@@ -234,15 +243,43 @@ function DemoGroupsButton({ onLoaded }: { onLoaded: () => void }) {
   )
 }
 
+/**
+ * The user's balance in each recent group, keyed by group id. A group is left
+ * out when the user has not said who they are in it: there is nobody to show a
+ * balance for.
+ */
+function useMyBalances(groups: RecentGroups): Map<string, MyBalance> {
+  const activeUserGroups = useActiveUserGroups(groups)
+  const { data } = useActiveUserBalances(activeUserGroups ?? [])
+
+  const myBalances = new Map<string, MyBalance>()
+  for (const { groupId } of activeUserGroups ?? []) {
+    const balance = data?.balances.find((b) => b.groupId === groupId)
+    if (!data) {
+      myBalances.set(groupId, { status: 'loading' })
+    } else if (balance) {
+      myBalances.set(groupId, {
+        status: 'known',
+        amount: balance.amount,
+        currency: getCurrencyFromGroup(balance),
+      })
+    }
+    // Otherwise the stored participant no longer exists in the group.
+  }
+  return myBalances
+}
+
 function GroupList({
   groups,
   groupDetails,
+  myBalances,
   starredGroups,
   archivedGroups,
   refreshGroupsFromStorage,
 }: {
   groups: RecentGroups
   groupDetails?: AppRouterOutput['groups']['list']['groups']
+  myBalances: Map<string, MyBalance>
   starredGroups: string[]
   archivedGroups: string[]
   refreshGroupsFromStorage: () => void
@@ -256,6 +293,7 @@ function GroupList({
           groupDetail={groupDetails?.find(
             (groupDetail) => groupDetail.id === group.id,
           )}
+          myBalance={myBalances.get(group.id)}
           isStarred={starredGroups.includes(group.id)}
           isArchived={archivedGroups.includes(group.id)}
           refreshGroupsFromStorage={refreshGroupsFromStorage}

@@ -1,5 +1,10 @@
 'use client'
 
+import {
+  ActiveUserGroup,
+  useActiveUserBalances,
+  useActiveUserGroups,
+} from '@/app/groups/active-user-balances'
 import { RecentGroups } from '@/app/groups/recent-groups-helpers'
 import {
   Card,
@@ -11,9 +16,7 @@ import {
 import { Skeleton } from '@/components/ui/skeleton'
 import { Currency } from '@/lib/currency'
 import { cn, formatCurrency, getCurrencyFromGroup } from '@/lib/utils'
-import { trpc } from '@/trpc/client'
 import { useLocale, useTranslations } from 'next-intl'
-import { useEffect, useState } from 'react'
 
 type CurrencyBalance = {
   currency: Currency
@@ -21,19 +24,7 @@ type CurrencyBalance = {
 }
 
 export function GlobalBalanceCard({ groups }: { groups: RecentGroups }) {
-  const [activeUserGroups, setActiveUserGroups] = useState<
-    { groupId: string; participantId: string }[] | null
-  >(null)
-
-  useEffect(() => {
-    setActiveUserGroups(
-      groups.flatMap((group) => {
-        const participantId = localStorage.getItem(`${group.id}-activeUser`)
-        if (!participantId || participantId === 'None') return []
-        return [{ groupId: group.id, participantId }]
-      }),
-    )
-  }, [groups])
+  const activeUserGroups = useActiveUserGroups(groups)
 
   // Wait until local storage has been read on the client.
   if (activeUserGroups === null) return null
@@ -47,13 +38,11 @@ export function GlobalBalanceCard({ groups }: { groups: RecentGroups }) {
 function GlobalBalanceCard_({
   activeUserGroups,
 }: {
-  activeUserGroups: { groupId: string; participantId: string }[]
+  activeUserGroups: ActiveUserGroup[]
 }) {
   const locale = useLocale()
   const t = useTranslations('Groups.GlobalBalance')
-  const { data, isLoading } = trpc.groups.balances.forUser.useQuery({
-    groups: activeUserGroups,
-  })
+  const { data, isLoading } = useActiveUserBalances(activeUserGroups)
 
   if (isLoading || !data) {
     return (

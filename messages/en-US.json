@@ -75,6 +75,11 @@
       "youOwe": "You owe",
       "settledUp": "You are all settled up across your groups."
     },
+    "MyBalance": {
+      "owedToYou": "You are owed {amount}",
+      "youOwe": "You owe {amount}",
+      "settled": "All settled up"
+    },
     "recent": "Recent groups",
     "starred": "Starred groups",
     "archived": "Archived groups",
