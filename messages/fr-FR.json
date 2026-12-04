@@ -463,5 +463,69 @@
     "other": {
       "heading": "Autres devises"
     }
+  },
+  "TripWrapped": {
+    "title": "Générique du voyage",
+    "Banner": {
+      "title": "{group} : le générique est prêt",
+      "text": "Tout le monde est quitte. Votre voyage, version film.",
+      "cta": "Lancer le générique",
+      "dismiss": "Masquer"
+    },
+    "Player": {
+      "close": "Fermer",
+      "hint": "Touchez pour avancer, maintenez pour faire pause"
+    },
+    "Opening": {
+      "presents": "Spliit présente",
+      "cast": "Avec {names}",
+      "shot": "Tournée : {dates}",
+      "draft": "Premier montage : la version finale arrive quand tout le monde est quitte.",
+      "castCount": "Avec {count} voyageurs"
+    },
+    "Budget": {
+      "role": "Budget de production",
+      "text": "{expenses, plural, one {# dépense} other {# dépenses}} en {days, plural, one {# jour} other {# jours}}."
+    },
+    "Producer": {
+      "role": "Producteur exécutif",
+      "text": "A engagé {amount}, plus que quiconque."
+    },
+    "LineProducer": {
+      "role": "Régie",
+      "text": "A sorti la carte {count, plural, one {# fois} other {# fois}}."
+    },
+    "Biggest": {
+      "role": "Le plan le plus cher",
+      "text": "Financé par {name}."
+    },
+    "Category": {
+      "role": "Premier poste de dépense",
+      "text": "{percent} du budget."
+    },
+    "You": {
+      "role": "Votre rôle",
+      "text": "Votre part du budget. Vous avez avancé {paid}.",
+      "telegramHeader": "Télégramme",
+      "telegramLine": "Votre part {share} stop"
+    },
+    "Finale": {
+      "end": "Fin",
+      "sequel": "Suite en préparation",
+      "text": "Abonnements IA partagés, factures de la coloc, dîners, le prochain voyage : même casting, même groupe, zéro tableur.",
+      "addExpense": "Ajouter une dépense",
+      "newGroup": "Nouveau groupe",
+      "replay": "Revoir"
+    },
+    "Share": {
+      "button": "Partager le générique",
+      "text": "{group} : le générique de fin. Fait avec Spliit.",
+      "copied": "Lien copié"
+    },
+    "empty": "Aucune dépense pour l'instant. Ajoutez la première, et votre générique commence ici.",
+    "statsLink": "Lancer le générique du voyage",
+    "Chapter": {
+      "label": "Partie"
+    }
   }
 }

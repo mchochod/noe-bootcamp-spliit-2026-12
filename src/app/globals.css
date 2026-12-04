@@ -75,3 +75,260 @@
 .landing-header strong {
   @apply font-bold text-transparent;
 }
+
+/* Trip recap (issue #14): end-credits animations. */
+@keyframes wrapped-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes wrapped-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wrapped-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wrapped-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes wrapped-grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-6%, 4%);
+  }
+  40% {
+    transform: translate(5%, -7%);
+  }
+  60% {
+    transform: translate(-4%, -3%);
+  }
+  80% {
+    transform: translate(7%, 6%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes wrapped-clap {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-18deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Trip credits scenes: elements carry their final state; the entrance only
+   plays when motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .wrapped-motion {
+    animation: var(--wrapped-animation);
+  }
+}
+
+@keyframes wrapped-curtain-open-left {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateX(-96%) scaleX(0.35);
+  }
+}
+
+@keyframes wrapped-curtain-open-right {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateX(96%) scaleX(0.35);
+  }
+}
+
+@keyframes wrapped-curtain-close-left {
+  from {
+    transform: translateX(-96%) scaleX(0.35);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes wrapped-curtain-close-right {
+  from {
+    transform: translateX(96%) scaleX(0.35);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes wrapped-chapter {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes wrapped-needle {
+  from {
+    transform: rotate(-80deg);
+  }
+  70% {
+    transform: rotate(76deg);
+  }
+  to {
+    transform: rotate(68deg);
+  }
+}
+
+@keyframes wrapped-lamp {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes wrapped-spotlight {
+  from {
+    transform: translateX(-60%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.6;
+  }
+  to {
+    transform: none;
+    opacity: 0.6;
+  }
+}
+
+@keyframes wrapped-carpet {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes wrapped-ring {
+  from {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes wrapped-ding {
+  0%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: translateY(4px) rotate(-5deg);
+  }
+  35% {
+    transform: rotate(5deg);
+  }
+  60% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes wrapped-lid {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translate(10px, -34px) rotate(14deg);
+  }
+}
+
+@keyframes wrapped-bow {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+@keyframes wrapped-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes wrapped-climb {
+  from {
+    transform: var(--wrapped-from);
+  }
+  to {
+    transform: var(--wrapped-to);
+  }
+}
+
+@keyframes wrapped-type {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes wrapped-stamp {
+  from {
+    transform: rotate(-14deg) scale(2.4);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(-14deg);
+    opacity: 0.8;
+  }
+}
