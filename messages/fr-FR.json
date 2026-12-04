@@ -39,7 +39,29 @@
       "lastYear": "L'année dernière",
       "older": "Plus ancien"
     },
-    "export": "Exporter"
+    "export": "Exporter",
+    "Starter": {
+      "welcomeEyebrow": "Même équipe, nouveau terrain de jeu",
+      "welcomeTitle": "Bienvenue dans le quotidien",
+      "welcomeText": "Brunchs, loyer, apéros du vendredi : tout ce que vous partagez atterrit ici. Deux étapes et c'est parti.",
+      "inviteTitle": "Faites venir l'équipe",
+      "inviteTitleStep": "1. Faites venir l'équipe",
+      "inviteText": "Le lien n'est que chez vous pour l'instant. Envoyez-le pour que chacun ajoute sa part.",
+      "inviteCta": "Envoyer le lien à l'équipe",
+      "copied": "Lien copié",
+      "shareText": "Rejoins notre groupe du quotidien {name} sur Spliit",
+      "startTitle": "Commencez par un classique",
+      "startTitleStep": "2. Ajoutez une première dépense",
+      "other": "Autre chose",
+      "chips": {
+        "brunch": "Brunch",
+        "groceries": "Courses",
+        "rent": "Loyer",
+        "drinks": "Apéro",
+        "subscriptions": "Abonnements",
+        "taxi": "Taxi"
+      }
+    }
   },
   "ExpenseCard": {
     "paidBy": "Payé par <strong>{paidBy}</strong> pour <paidFor></paidFor>",
@@ -462,6 +484,91 @@
     },
     "other": {
       "heading": "Autres devises"
+    }
+  },
+  "Wrapped": {
+    "EndTrip": {
+      "title": "Le voyage est terminé ?",
+      "description": "Terminez-le pour débloquer votre Trip Wrapped : qui a le plus payé, combien ça a coûté, la plus grosse folie. Les dépenses restent modifiables.",
+      "button": "Terminer et voir le récap",
+      "confirmTitle": "Terminer ce voyage ?",
+      "confirmDescription": "Tout le groupe aura le récap. Les dépenses restent modifiables.",
+      "cancel": "Pas encore",
+      "confirm": "Terminer le voyage"
+    },
+    "Banner": {
+      "text": "Votre Trip Wrapped est prêt",
+      "cta": "Le voir"
+    },
+    "close": "Fermer",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "empty": "Rien à récapituler pour l'instant. Ajoute d'abord quelques dépenses.",
+    "Cover": {
+      "eyebrow": "Embarquement · Trip Wrapped",
+      "hint": "Touchez pour démarrer",
+      "tagline": "Le voyage, en chiffres.",
+      "crewCount": "{count, plural, one {# voyageur} other {# voyageurs}}",
+      "daysCount": "{count, plural, one {# jour} other {# jours}}"
+    },
+    "Total": {
+      "eyebrow": "L'addition",
+      "lead": "Ensemble, vous avez dépensé",
+      "detail": "{count, plural, one {# dépense} other {# dépenses}} en {days, plural, one {# jour} other {# jours}}. Soit {perPerson} par tête."
+    },
+    "Sponsor": {
+      "eyebrow": "Le mécène",
+      "detail": "A avancé {amount}, soit {percent} % du voyage.",
+      "alsoCard": "Et a sorti la carte {count, plural, one {# fois} other {# fois}}."
+    },
+    "Card": {
+      "eyebrow": "La CB la plus rapide",
+      "detail": "A sorti la carte {count, plural, one {# fois} other {# fois}}."
+    },
+    "Biggest": {
+      "eyebrow": "Le gros morceau",
+      "detail": "{amount}, payé par {name}.",
+      "stamp": "Aïe"
+    },
+    "Category": {
+      "eyebrow": "Où est passé l'argent",
+      "detail": "{percent} % du budget du voyage."
+    },
+    "Bridge": {
+      "eyebrow": "Prochaine étape",
+      "title": "Quotidien",
+      "lead": "Le voyage est fini. L'équipe, non.",
+      "detail": "Brunchs, loyer, apéros du vendredi. En un clic, la même équipe partage aussi le quotidien.",
+      "cta": "Garder l'équipe",
+      "share": "Envoyer le récap à l'équipe",
+      "back": "Retour au voyage",
+      "groupName": "{name} · quotidien"
+    },
+    "Share": {
+      "pill": "Partager",
+      "text": "Notre voyage {name}, en chiffres 👀",
+      "saved": "Poster téléchargé · lien copié"
+    },
+    "PosterCard": {
+      "eyebrow": "Votre poster",
+      "title": "Frimez un peu",
+      "detail": "Balancez-le dans le groupe ou en story. Vos potes vont vouloir le même pour leur prochain voyage.",
+      "cta": "Partager le poster",
+      "copyLink": "Copier le lien",
+      "printing": "Impression du poster…",
+      "alt": "Poster Trip Wrapped"
+    },
+    "Poster": {
+      "total": "Dépensés en {days, plural, one {# jour} other {# jours}}",
+      "sponsor": "Le mécène · {percent} %",
+      "biggest": "La grosse dépense · {amount}",
+      "category": "Le budget n°1 · {percent} %",
+      "dates": "{crew, plural, one {# voyageur} other {# voyageurs}} · {days, plural, one {# jour} other {# jours}}",
+      "footer": "Partagé avec Spliit"
+    },
+    "Boarding": {
+      "title": "Embarquement pour le quotidien",
+      "boarded": "À bord"
     }
   }
 }

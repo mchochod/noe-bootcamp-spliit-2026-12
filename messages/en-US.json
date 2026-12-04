@@ -47,6 +47,28 @@
       "earlierThisYear": "Earlier this year",
       "lastYear": "Last year",
       "older": "Older"
+    },
+    "Starter": {
+      "welcomeEyebrow": "Same crew, new playground",
+      "welcomeTitle": "Welcome to everyday life",
+      "welcomeText": "Brunches, rent, Friday drinks: everything you share now lands here. Two steps and you're set.",
+      "inviteTitle": "Bring the crew in",
+      "inviteTitleStep": "1. Bring the crew in",
+      "inviteText": "Only you have the link for now. Send it so everyone can add their share.",
+      "inviteCta": "Send the link to the crew",
+      "copied": "Link copied",
+      "shareText": "Join our everyday group {name} on Spliit",
+      "startTitle": "Start with a classic",
+      "startTitleStep": "2. Add a first expense",
+      "other": "Something else",
+      "chips": {
+        "brunch": "Brunch",
+        "groceries": "Groceries",
+        "rent": "Rent",
+        "drinks": "Drinks",
+        "subscriptions": "Subscriptions",
+        "taxi": "Taxi"
+      }
     }
   },
   "ExpenseCard": {
@@ -567,5 +589,90 @@
     "updateTitle": "Update available",
     "updateDescription": "A new version of Spliit is available.",
     "reload": "Reload"
+  },
+  "Wrapped": {
+    "EndTrip": {
+      "title": "Trip's over?",
+      "description": "End it to unlock your Trip Wrapped: who paid the most, what it all cost, the big splurge. Expenses stay editable.",
+      "button": "End trip & see the recap",
+      "confirmTitle": "End this trip?",
+      "confirmDescription": "The whole group gets the recap. Expenses stay editable.",
+      "cancel": "Not yet",
+      "confirm": "End trip"
+    },
+    "Banner": {
+      "text": "Your Trip Wrapped is ready",
+      "cta": "See it"
+    },
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "empty": "Nothing to recap yet. Add a few expenses first.",
+    "Cover": {
+      "eyebrow": "Boarding pass · Trip Wrapped",
+      "hint": "Tap to start",
+      "tagline": "The trip, in numbers.",
+      "crewCount": "{count, plural, one {# traveller} other {# travellers}}",
+      "daysCount": "{count, plural, one {# day} other {# days}}"
+    },
+    "Total": {
+      "eyebrow": "Total damage",
+      "lead": "Together you spent",
+      "detail": "{count, plural, one {# expense} other {# expenses}} in {days, plural, one {# day} other {# days}}. That's {perPerson} each."
+    },
+    "Sponsor": {
+      "eyebrow": "The sponsor",
+      "detail": "Fronted {amount}. That's {percent}% of the whole trip.",
+      "alsoCard": "Also grabbed the bill {count, plural, one {# time} other {# times}}."
+    },
+    "Card": {
+      "eyebrow": "Fastest card in the group",
+      "detail": "Grabbed the bill {count, plural, one {# time} other {# times}}."
+    },
+    "Biggest": {
+      "eyebrow": "The big one",
+      "detail": "{amount}, paid by {name}.",
+      "stamp": "Ouch"
+    },
+    "Category": {
+      "eyebrow": "Where it all went",
+      "detail": "{percent}% of the whole trip."
+    },
+    "Bridge": {
+      "eyebrow": "Next stop",
+      "title": "Everyday",
+      "lead": "The trip's over. The crew isn't.",
+      "detail": "Brunch, rent, Friday drinks. One tap starts an everyday group with the same crew.",
+      "cta": "Keep the crew",
+      "share": "Send the recap to the crew",
+      "back": "Back to the trip",
+      "groupName": "{name} · everyday"
+    },
+    "Share": {
+      "pill": "Share",
+      "text": "Our {name} trip, wrapped 👀",
+      "saved": "Poster saved · link copied"
+    },
+    "PosterCard": {
+      "eyebrow": "Your poster",
+      "title": "Show it off",
+      "detail": "Drop it in the group chat or your story. Your friends will want one for their next trip.",
+      "cta": "Share the poster",
+      "copyLink": "Copy the link",
+      "printing": "Printing your poster…",
+      "alt": "Trip Wrapped poster"
+    },
+    "Poster": {
+      "total": "Spent in {days, plural, one {# day} other {# days}}",
+      "sponsor": "Top sponsor · {percent}%",
+      "biggest": "The big one · {amount}",
+      "category": "Where it went · {percent}%",
+      "dates": "{crew, plural, one {# traveller} other {# travellers}} · {days, plural, one {# day} other {# days}}",
+      "footer": "Split with Spliit"
+    },
+    "Boarding": {
+      "title": "Boarding for everyday life",
+      "boarded": "On board"
+    }
   }
 }

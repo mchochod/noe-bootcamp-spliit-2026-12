@@ -335,6 +335,14 @@ export async function updateGroup(
   })
 }
 
+/** Marks a trip as over, which unlocks its Wrapped recap (issue #14). */
+export async function endGroupTrip(groupId: string) {
+  return prisma.group.update({
+    where: { id: groupId },
+    data: { endedAt: new Date() },
+  })
+}
+
 export async function getGroup(groupId: string) {
   return prisma.group.findUnique({
     where: { id: groupId },

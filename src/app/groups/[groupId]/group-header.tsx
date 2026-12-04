@@ -2,6 +2,7 @@
 
 import { GroupTabs } from '@/app/groups/[groupId]/group-tabs'
 import { ShareButton } from '@/app/groups/[groupId]/share-button'
+import { WrappedBanner } from '@/app/groups/[groupId]/wrapped/trip-wrapped-entry'
 import { Skeleton } from '@/components/ui/skeleton'
 import Link from 'next/link'
 import { useCurrentGroup } from './current-group-context'
@@ -25,6 +26,8 @@ export const GroupHeader = () => {
         <GroupTabs groupId={groupId} />
         {group && <ShareButton group={group} />}
       </div>
+
+      <WrappedBanner />
     </div>
   )
 }

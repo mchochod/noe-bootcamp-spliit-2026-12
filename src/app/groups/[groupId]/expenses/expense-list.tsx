@@ -1,4 +1,5 @@
 'use client'
+import { EverydayStarter } from '@/app/groups/[groupId]/expenses/everyday-starter'
 import { ExpenseCard } from '@/app/groups/[groupId]/expenses/expense-card'
 import { Button } from '@/components/ui/button'
 import { SearchBar } from '@/components/ui/search-bar'
@@ -109,6 +110,8 @@ const ExpenseListForSearch = ({
   )
 
   if (isLoading) return <ExpensesLoading />
+
+  if (expenses.length === 0 && !searchText) return <EverydayStarter />
 
   if (expenses.length === 0)
     return (

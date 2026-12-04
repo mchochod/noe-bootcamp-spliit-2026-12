@@ -75,3 +75,228 @@
 .landing-header strong {
   @apply font-bold text-transparent;
 }
+
+/* Trip Wrapped (issue #14) */
+.wrapped {
+  --wr-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --wr-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.wrapped .wr-rise {
+  animation: wr-rise 650ms var(--wr-ease) both;
+}
+.wrapped .wr-char {
+  animation: wr-char 700ms var(--wr-spring) both;
+}
+.wrapped .wr-pop {
+  animation: wr-pop 800ms var(--wr-spring) both;
+}
+.wrapped .wr-reveal {
+  animation: wr-reveal 750ms cubic-bezier(0.7, 0, 0.3, 1) both;
+}
+.wrapped .wr-progress {
+  width: 0;
+  animation-name: wr-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+.wrapped .wr-fill {
+  transform-origin: left;
+  animation: wr-fill 1200ms var(--wr-ease) 500ms both;
+}
+.wrapped .wr-line {
+  transform-origin: left;
+  animation: wr-fill 600ms var(--wr-ease) 150ms both;
+}
+.wrapped .wr-ghost {
+  animation: wr-ghost 1100ms var(--wr-ease) both;
+}
+.wrapped .wr-blink {
+  animation:
+    wr-rise 650ms var(--wr-ease) 900ms both,
+    wr-blink 1.6s ease-in-out 1.8s infinite;
+}
+.wrapped .wr-sticker {
+  animation:
+    wr-sticker 700ms var(--wr-spring) both,
+    wr-float 3.2s ease-in-out infinite;
+}
+.wrapped .wr-stamp {
+  animation: wr-stamp 450ms cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+.wrapped .wr-fly {
+  animation: wr-fly 7s ease-in-out 300ms infinite;
+}
+.wrapped .wr-rain {
+  animation-name: wr-rain;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.wrapped .wr-deal {
+  animation: wr-deal 650ms var(--wr-spring) both;
+}
+.wrapped .wr-marquee {
+  animation: wr-marquee 18s linear infinite;
+}
+.wrapped .wr-orbit {
+  animation:
+    wr-sticker 700ms var(--wr-spring) both,
+    wr-float 2.8s ease-in-out infinite;
+}
+.wrapped .wr-drop {
+  animation: wr-drop 900ms var(--wr-spring) 150ms both;
+}
+.wrapped .wr-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 65%
+  );
+  animation: wr-shine 2.8s ease-in-out 1.2s infinite;
+}
+.wrapped .wr-takeoff {
+  animation: wr-takeoff 1.6s cubic-bezier(0.5, 0, 0.2, 1) 200ms both;
+}
+.wrapped .wr-grain {
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes wr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes wr-char {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em) rotate(8deg) scale(0.8);
+  }
+}
+@keyframes wr-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-4deg);
+  }
+}
+@keyframes wr-reveal {
+  from {
+    clip-path: circle(0% at var(--wr-origin, 50% 50%));
+  }
+  to {
+    clip-path: circle(150% at var(--wr-origin, 50% 50%));
+  }
+}
+@keyframes wr-progress {
+  to {
+    width: 100%;
+  }
+}
+@keyframes wr-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes wr-ghost {
+  from {
+    opacity: 0;
+    transform: translateX(40%) rotate(10deg);
+  }
+}
+@keyframes wr-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes wr-sticker {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-40deg);
+  }
+  to {
+    transform: rotate(var(--wr-tilt, 12deg));
+  }
+}
+@keyframes wr-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+@keyframes wr-stamp {
+  from {
+    opacity: 0;
+    transform: scale(3) rotate(-14deg);
+  }
+  to {
+    opacity: 0.9;
+    transform: scale(1) rotate(-14deg);
+  }
+}
+@keyframes wr-fly {
+  0% {
+    transform: translate(-30%, 40px) rotate(8deg);
+  }
+  100% {
+    transform: translate(130cqw, -60px) rotate(-4deg);
+  }
+}
+@keyframes wr-rain {
+  from {
+    transform: translateY(0) rotate(-20deg);
+  }
+  to {
+    transform: translateY(110cqh) rotate(25deg);
+  }
+}
+@keyframes wr-deal {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 140%) rotate(0deg);
+  }
+  to {
+    transform: translate(calc(-50% + var(--wr-shift)), 0)
+      rotate(var(--wr-angle));
+  }
+}
+@keyframes wr-marquee {
+  to {
+    transform: translateX(calc(-100% / 3));
+  }
+}
+@keyframes wr-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-60%) rotate(12deg) scale(0.8);
+  }
+}
+@keyframes wr-shine {
+  0% {
+    transform: translateX(-100%);
+  }
+  40%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes wr-takeoff {
+  from {
+    transform: translate(-40vw, 30vh) rotate(25deg) scale(0.6);
+  }
+  to {
+    transform: translate(0, 0) rotate(-10deg) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wrapped *,
+  .wrapped *::after {
+    animation: none !important;
+  }
+}

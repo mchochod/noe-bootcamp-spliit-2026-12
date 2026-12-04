@@ -17,6 +17,7 @@ import { useTranslations } from 'next-intl'
 import { Fragment, useEffect } from 'react'
 import { match } from 'ts-pattern'
 import { useCurrentGroup } from '../current-group-context'
+import { EndTripCard } from '../wrapped/trip-wrapped-entry'
 
 export default function BalancesAndReimbursements() {
   const utils = trpc.useUtils()
@@ -75,6 +76,7 @@ export default function BalancesAndReimbursements() {
           )}
         </CardContent>
       </Card>
+      <EndTripCard />
     </>
   )
 }

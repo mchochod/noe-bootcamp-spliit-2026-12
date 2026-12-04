@@ -11,5 +11,8 @@ export const createGroupProcedure = baseProcedure
   )
   .mutation(async ({ input: { groupFormValues } }) => {
     const group = await createGroup(groupFormValues)
-    return { groupId: group.id }
+    return {
+      groupId: group.id,
+      participants: group.participants.map(({ id, name }) => ({ id, name })),
+    }
   })

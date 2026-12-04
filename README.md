@@ -223,6 +223,7 @@ analytics) — is documented separately in
 - [x] Search for expenses in a group [(#51)](https://github.com/spliit-app/spliit/issues/51)
 - [x] Upload and attach images to expenses [(#63)](https://github.com/spliit-app/spliit/issues/63)
 - [x] Create expense by scanning a receipt [(#23)](https://github.com/spliit-app/spliit/issues/23)
+- [x] End a trip and get its Trip Wrapped recap, share it as a poster, then keep the same crew as an everyday group (#14 on this repo; adds a migration, so run `npm run db:migrate` after pulling)
 
 ### Possible incoming features
 
