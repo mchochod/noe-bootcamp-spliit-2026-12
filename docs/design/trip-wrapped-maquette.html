@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip Wrapped — maquette (ticket 14)</title>
+<style>
+  :root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:#f8fafc; }
+  header { padding:32px 32px 8px; max-width:1200px; margin:auto; }
+  h1 { font-size:24px; margin:0 0 6px; }
+  header p { color:var(--muted); margin:0; max-width:70ch; line-height:1.5; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:32px 0 12px; }
+  main { max-width:1200px; margin:auto; padding:0 32px 48px; }
+  .row { display:flex; gap:24px; overflow-x:auto; padding-bottom:12px; }
+  figure { margin:0; flex:none; }
+  figcaption { font-size:13px; color:var(--muted); margin-top:8px; width:270px; line-height:1.4; }
+  .phone { width:270px; height:540px; border-radius:32px; border:8px solid #111827; background:#fff; overflow:hidden; position:relative; display:flex; flex-direction:column; }
+  /* app screens */
+  .app { padding:14px; font-size:13px; }
+  .app .title { font-weight:700; font-size:17px; margin:4px 0 10px; }
+  .tabs { display:flex; gap:6px; margin-bottom:12px; }
+  .tabs span { flex:1; height:30px; border:1px solid var(--line); border-radius:8px; }
+  .tabs span.on { background:#f1f5f9; }
+  .banner { border:1px solid #fde68a; background:#fffbeb; border-radius:12px; padding:12px; margin-bottom:12px; }
+  .banner b { display:block; font-size:14px; margin-bottom:4px; }
+  .banner p { margin:0 0 10px; color:#475569; line-height:1.4; }
+  .btns { display:flex; gap:8px; }
+  .btn { min-height:40px; padding:0 14px; border-radius:8px; border:1px solid var(--line); background:#fff; font:inherit; font-weight:600; display:inline-flex; align-items:center; white-space:nowrap; }
+  .btn.primary { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .card { border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:10px; }
+  .card b { display:block; font-size:14px; }
+  .card p { margin:4px 0 10px; color:var(--muted); line-height:1.4; }
+  .ghost { height:44px; border-radius:8px; background:#f1f5f9; margin-bottom:8px; }
+  /* story cards */
+  .story { flex:1; display:flex; flex-direction:column; padding:14px 18px 16px; color:#fff; }
+  .bars { display:flex; gap:4px; }
+  .bars i { flex:1; height:3px; border-radius:2px; background:rgba(255,255,255,.35); }
+  .bars i.on { background:#fff; }
+  .top { display:flex; justify-content:flex-end; margin-top:8px; font-size:20px; opacity:.9; }
+  .label { margin-top:56px; font-size:14px; font-weight:600; letter-spacing:.02em; opacity:.9; }
+  .big { font-size:52px; font-weight:800; line-height:1.05; margin:10px 0 14px; letter-spacing:-.02em; white-space:nowrap; }
+  .big.amount { font-size:40px; }
+  .sub { font-size:16px; line-height:1.4; }
+  .foot { margin-top:auto; display:flex; justify-content:space-between; align-items:center; font-size:12px; opacity:.85; }
+  .share { background:rgba(255,255,255,.95); color:var(--ink); border:0; border-radius:999px; min-height:44px; padding:0 14px; font:inherit; font-weight:700; white-space:nowrap; flex:none; }
+  .c1 { background:#1e3a8a; } .c2 { background:#9a3412; } .c3 { background:#14532d; }
+  .c4 { background:#581c87; } .c5 { background:#0f766e; }
+  .c6 { background:#fef3c7; color:var(--ink); }
+  .c6 .bars i { background:rgba(15,23,42,.2); } .c6 .bars i.on { background:var(--ink); }
+  .c6 .share { background:var(--ink); color:#fff; }
+  .poster { margin-top:18px; }
+  .poster h3 { margin:0 0 14px; font-size:22px; line-height:1.15; }
+  .poster dl { margin:0; display:grid; grid-template-columns:1fr auto; gap:10px 8px; font-size:14px; }
+  .poster dt { color:#57534e; } .poster dd { margin:0; font-weight:800; text-align:right; }
+  .poster .status { margin-top:16px; padding-top:12px; border-top:1px dashed #a8a29e; font-weight:600; }
+  .note { font-size:13px; color:var(--muted); margin-top:6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Trip Wrapped — maquette mobile</h1>
+  <p>Ticket 14. Données d'exemple : groupe de démo « Londres entre amis » (6 personnes, tout est remboursé). Maquette jetable, rien n'est codé. Détails et règles : <code>trip-wrapped.md</code>.</p>
+</header>
+<main>
+  <h2>1. Points d'entrée</h2>
+  <div class="row">
+    <figure>
+      <div class="phone"><div class="app">
+        <div class="title">Londres entre amis</div>
+        <div class="tabs"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="banner" role="status">
+          <b>Londres entre amis, c'est bouclé.</b>
+          <p>Tout le monde est quitte. Votre récap de voyage est prêt.</p>
+          <div class="btns"><span class="btn primary">Voir le récap</span><span class="btn">Plus tard</span></div>
+        </div>
+        <div class="ghost"></div><div class="ghost"></div><div class="ghost"></div><div class="ghost"></div>
+      </div></div>
+      <figcaption>Bandeau en haut du groupe. Il s'affiche si tout est soldé, que la dernière dépense date de 2 jours ou plus et que le groupe compte 5 dépenses ou plus. Il se masque.</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><div class="app">
+        <div class="title">Londres entre amis</div>
+        <div class="tabs"><span></span><span></span><span></span><span class="on"></span><span></span><span></span></div>
+        <div class="card">
+          <b>✨ Récap du voyage</b>
+          <p>Les chiffres qui finiront dans la conversation du groupe.</p>
+          <span class="btn primary">Ouvrir le récap</span>
+        </div>
+        <div class="card"><b>Résumé</b><p>…</p></div>
+        <div class="ghost"></div><div class="ghost"></div>
+      </div></div>
+      <figcaption>Onglet Statistiques : toujours accessible dès 5 dépenses, même si le groupe n'est pas soldé.</figcaption>
+    </figure>
+  </div>
+
+  <h2>2. Les stories (tap droite = suivante, gauche = précédente)</h2>
+  <div class="row">
+    <figure><div class="phone"><div class="story c1">
+      <div class="bars"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="top" aria-label="Fermer le récap">✕</div>
+      <div class="label">Le voyage en un chiffre</div>
+      <div class="big amount">3 931,60 €</div>
+      <div class="sub">Soit 655 € par personne en moyenne, sur 12 dépenses.</div>
+      <div class="foot"><span>Londres entre amis · Spliit</span><button class="share">Partager l'image</button></div>
+    </div></div><figcaption>1. Total. Pas de durée de voyage : les dates sont faussées par les réservations faites à l'avance.</figcaption></figure>
+
+    <figure><div class="phone"><div class="story c2">
+      <div class="bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      <div class="top">✕</div>
+      <div class="label">Le mécène du voyage</div>
+      <div class="big">Alice</div>
+      <div class="sub">a avancé 1 405,80 €. Le premier verre du prochain voyage est pour vous.</div>
+      <div class="foot"><span>Londres entre amis · Spliit</span><button class="share">Partager l'image</button></div>
+    </div></div><figcaption>2. Le plus gros payeur. Sautée s'il y a égalité en tête ou un seul participant.</figcaption></figure>
+
+    <figure><div class="phone"><div class="story c3">
+      <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="top">✕</div>
+      <div class="label">La plus grosse ligne</div>
+      <div class="big amount">1 284 €</div>
+      <div class="sub">Airbnb Shoreditch, payé par Alice.</div>
+      <div class="foot"><span>Londres entre amis · Spliit</span><button class="share">Partager l'image</button></div>
+    </div></div><figcaption>3. La plus grosse dépense (hors remboursements).</figcaption></figure>
+
+    <figure><div class="phone"><div class="story c4">
+      <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      <div class="top">✕</div>
+      <div class="label">Là où est parti l'argent</div>
+      <div class="big">Hôtel</div>
+      <div class="sub">33 % du budget, devant Train.</div>
+      <div class="foot"><span>Londres entre amis · Spliit</span><button class="share">Partager l'image</button></div>
+    </div></div><figcaption>4. Catégorie principale, hors « Général ».</figcaption></figure>
+
+    <figure><div class="phone"><div class="story c5">
+      <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+      <div class="top">✕</div>
+      <div class="label">Toujours la carte à la main</div>
+      <div class="big" style="white-space:normal">Égalité parfaite</div>
+      <div class="sub">Chacun a payé 2 fois. Groupe exemplaire.</div>
+      <div class="foot"><span>Londres entre amis · Spliit</span><button class="share">Partager l'image</button></div>
+    </div></div><figcaption>5. Variante « égalité parfaite » : à Londres, les 6 ont payé 2 fois chacun. Version normale : « Léa — a payé 5 fois sur 12. Réflexe ou générosité ? »</figcaption></figure>
+
+    <figure><div class="phone"><div class="story c6">
+      <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      <div class="top">✕</div>
+      <div class="poster">
+        <h3>Londres entre amis, le récap</h3>
+        <dl>
+          <dt>Dépensé</dt><dd>3 931,60 €</dd>
+          <dt>Par personne</dt><dd>655 €</dd>
+          <dt>Le mécène</dt><dd>Alice</dd>
+          <dt>Plus grosse ligne</dt><dd>Airbnb, 1 284 €</dd>
+          <dt>Poste n° 1</dt><dd>Hôtel</dd>
+        </dl>
+        <div class="status">Tout le monde est quitte. On remet ça quand ?</div>
+      </div>
+      <div class="foot"><span>Spliit</span><button class="share">Partager l'image</button></div>
+    </div></div><figcaption>6. Affiche finale : la capture à envoyer dans le groupe. Groupe non soldé : « Encore 3 remboursements avant de tourner la page » (sans noms ni montants dus) + lien « Voir qui doit quoi », hors image.</figcaption></figure>
+  </div>
+  <p class="note">Partage = une image (partage natif du téléphone, sinon téléchargement). Jamais le lien du groupe : il donne un accès complet.</p>
+</main>
+</body>
+</html>

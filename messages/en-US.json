@@ -567,5 +567,69 @@
     "updateTitle": "Update available",
     "updateDescription": "A new version of Spliit is available.",
     "reload": "Reload"
+  },
+  "TripRecap": {
+    "dialogTitle": "{group} trip recap",
+    "previous": "Previous card",
+    "next": "Next card",
+    "close": "Close recap",
+    "progress": "Card {index} of {count}",
+    "share": "Share image",
+    "save": "Save image",
+    "saved": "Image saved. Off to the group chat.",
+    "photoCredit": "Photo: {name} / Unsplash",
+    "shareError": "Couldn't create the image. A screenshot works too.",
+    "Banner": {
+      "title": "{group} is a wrap.",
+      "text": "Everyone's square. Your trip recap is ready.",
+      "open": "See the recap",
+      "later": "Later"
+    },
+    "Entry": {
+      "title": "Trip recap",
+      "description": "The numbers headed for your group chat.",
+      "open": "Open the recap",
+      "locked": "The recap unlocks at 5 expenses. {count} to go."
+    },
+    "Cards": {
+      "total": {
+        "label": "The trip in one number",
+        "text": "That's {perPerson} each on average, across {count} expenses."
+      },
+      "topPayer": {
+        "label": "The trip's patron",
+        "text": "fronted {amount}. First round on the next trip is on you all."
+      },
+      "biggestExpense": {
+        "label": "The biggest line",
+        "text": "{title}, paid by {name}."
+      },
+      "topCategory": {
+        "label": "Where the money went",
+        "text": "{percent}% of the budget, ahead of {second}.",
+        "textAlone": "{percent}% of the budget."
+      },
+      "mostFrequentPayer": {
+        "label": "Always first to pay",
+        "text": "paid {count} times out of {total}. Reflex or generosity?"
+      },
+      "mostFrequentPayerTie": {
+        "big": "Dead heat",
+        "text": "Everyone paid {count} times. Model group."
+      },
+      "poster": {
+        "title": "{group}, the recap",
+        "spent": "Spent",
+        "perPerson": "Per person",
+        "topPayer": "The patron",
+        "biggest": "Biggest line",
+        "topCategory": "Top category",
+        "settled": "Everyone's square. When's the next one?",
+        "pending": "{count, plural, one {# payback} other {# paybacks}} left before you turn the page.",
+        "stampSettled": "Settled",
+        "stampPending": "Open",
+        "seeBalances": "See who owes what"
+      }
+    }
   }
 }
