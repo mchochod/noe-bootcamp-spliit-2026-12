@@ -11,10 +11,14 @@ import { ExpenseFormValues, GroupFormValues } from '@/lib/schemas'
 // Re-exported for backwards compatibility with existing server-side importers.
 export { randomId }
 
-export async function createGroup(groupFormValues: GroupFormValues) {
+export async function createGroup(
+  groupFormValues: GroupFormValues,
+  previousGroupId?: string,
+) {
   return prisma.group.create({
     data: {
       id: randomId(),
+      previousGroupId,
       name: groupFormValues.name,
       information: groupFormValues.information,
       currency: groupFormValues.currency,
@@ -339,6 +343,43 @@ export async function getGroup(groupId: string) {
   return prisma.group.findUnique({
     where: { id: groupId },
     include: { participants: true },
+  })
+}
+
+/** Longest chain of trips walked back from a recap, as a safety net. */
+const MAX_RUNS = 50
+
+/**
+ * The chain of trips leading to this group, each started from the previous
+ * one's recap, ordered from the first trip to this one.
+ */
+export async function getGroupRuns(groupId: string) {
+  const runs: { id: string; name: string }[] = []
+  const seen = new Set<string>()
+  let id: string | null = groupId
+  while (id && !seen.has(id) && runs.length < MAX_RUNS) {
+    seen.add(id)
+    const group: {
+      id: string
+      name: string
+      previousGroupId: string | null
+    } | null = await prisma.group.findUnique({
+      where: { id },
+      select: { id: true, name: true, previousGroupId: true },
+    })
+    if (!group) break
+    runs.unshift({ id: group.id, name: group.name })
+    id = group.previousGroupId
+  }
+  return runs
+}
+
+/** The trip started from this group's recap, if any. */
+export async function getNextRun(groupId: string) {
+  return prisma.group.findFirst({
+    where: { previousGroupId: groupId },
+    select: { id: true, name: true },
+    orderBy: { createdAt: 'asc' },
   })
 }
 

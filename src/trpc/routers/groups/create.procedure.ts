@@ -7,9 +7,11 @@ export const createGroupProcedure = baseProcedure
   .input(
     z.object({
       groupFormValues: groupFormSchema,
+      // Set when the group is the next trip started from a recap.
+      previousGroupId: z.string().min(1).optional(),
     }),
   )
-  .mutation(async ({ input: { groupFormValues } }) => {
-    const group = await createGroup(groupFormValues)
+  .mutation(async ({ input: { groupFormValues, previousGroupId } }) => {
+    const group = await createGroup(groupFormValues, previousGroupId)
     return { groupId: group.id }
   })

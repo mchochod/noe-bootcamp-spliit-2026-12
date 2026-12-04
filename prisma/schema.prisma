@@ -14,15 +14,19 @@ datasource db {
 }
 
 model Group {
-  id           String        @id
-  name         String
-  information  String?       @db.Text
-  currency     String        @default("$")
-  currencyCode String?
-  participants Participant[]
-  expenses     Expense[]
-  activities   Activity[]
-  createdAt    DateTime      @default(now())
+  id              String        @id
+  name            String
+  information     String?       @db.Text
+  currency        String        @default("$")
+  currencyCode    String?
+  participants    Participant[]
+  expenses        Expense[]
+  activities      Activity[]
+  createdAt       DateTime      @default(now())
+  // The trip this one follows, when started from a recap's "next run" button.
+  previousGroupId String?
+  previousGroup   Group?        @relation("GroupRuns", fields: [previousGroupId], references: [id], onDelete: SetNull)
+  nextGroups      Group[]       @relation("GroupRuns")
 }
 
 model Participant {

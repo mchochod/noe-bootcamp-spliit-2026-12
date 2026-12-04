@@ -423,8 +423,8 @@
   },
   "Recap": {
     "title": "Recap",
-    "levelComplete": "Level complete",
-    "ongoing": "Game in progress",
+    "runOver": "Run #{run} complete",
+    "runOngoing": "Run #{run} in progress",
     "ongoingHint": "The recap fills up as you add expenses. It locks in three days after the last one.",
     "span": "{from} to {to}",
     "score": "Score",
@@ -457,16 +457,43 @@
       }
     },
     "share": "Share the recap",
-    "shareText": "Our {name} trip: level complete.",
+    "shareText": "Run #{run} in {name} is over. Here is our recap:",
     "linkCopied": "Link copied.",
-    "newGame": "New game",
-    "newGameHint": "Same crew, zero expenses.",
-    "newGameName": "{name} 2: The Return",
-    "newGameError": "The new group couldn't be created. Try again.",
     "Empty": {
-      "title": "Game too short",
+      "title": "Run #{run} is too short",
       "text": "Add at least 3 expenses to unlock the recap.",
       "cta": "Add an expense"
+    },
+    "Unlocks": {
+      "heading": "Crew unlocks",
+      "run": "Run {run}",
+      "locked": "Locked",
+      "skins": {
+        "console": "Console",
+        "neon": "Neon",
+        "lava": "Lava",
+        "legend": "Legend"
+      },
+      "next": "{runsLeft, plural, one {# more run} other {# more runs}} to unlock the {skin} skin.",
+      "justUnlocked": "New skin unlocked: {skin}. This screen wears it now.",
+      "allDone": "Every skin unlocked. Respect."
+    },
+    "Next": {
+      "cta": "Start run #{run}",
+      "hint": "Same crew, same currency. Your unlocks come with you.",
+      "record": "Record to beat: {amount} per person per day.",
+      "name": "{name}, run #{run}",
+      "started": "Run #{run} has started: {name}.",
+      "open": "Open run #{run}",
+      "error": "Run couldn't start. Check your connection and try again."
+    },
+    "Legacy": {
+      "heading": "Crew legacy",
+      "runs": "Runs",
+      "days": "Days together",
+      "spent": "Spent together",
+      "record": "Cheapest run: {amount} per person per day (run #{run}).",
+      "newRecord": "New record"
     }
   },
   "Activity": {

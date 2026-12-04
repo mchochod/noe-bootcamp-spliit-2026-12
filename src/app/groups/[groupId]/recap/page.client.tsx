@@ -3,7 +3,7 @@ import { useCurrentGroup } from '@/app/groups/[groupId]/current-group-context'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useToast } from '@/components/ui/use-toast'
-import { Currency } from '@/lib/currency'
+import { CrewLegacy, SkinId } from '@/lib/crew-legacy'
 import { useActiveUser } from '@/lib/hooks'
 import {
   Achievement,
@@ -21,8 +21,9 @@ import {
 import { trpc } from '@/trpc/client'
 import {
   Crown,
-  Gamepad2,
+  Lock,
   LucideIcon,
+  Play,
   Share2,
   Star,
   Swords,
@@ -32,18 +33,67 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Pixelify_Sans } from 'next/font/google'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { CSSProperties, useState } from 'react'
 
 const pixelFont = Pixelify_Sans({ subsets: ['latin', 'latin-ext'] })
 // Pixelify's "fi" ligature reads as an "A": "Boss final" became "Boss Anal".
-const pixel = {
-  className: cn(pixelFont.className, '[font-variant-ligatures:none]'),
+const pixel = cn(pixelFont.className, '[font-variant-ligatures:none]')
+
+// The recap is a game screen: its colours come from the crew's skin, not from
+// the app theme. Every text colour passes 9:1 on its background.
+const SKIN_COLORS: Record<
+  SkinId,
+  { bg: string; text: string; dim: string; accent: string; off: string }
+> = {
+  console: {
+    bg: '#12261B',
+    text: '#E8F0C8',
+    dim: '#C4D97A',
+    accent: '#F2C230',
+    off: '#2C4A33',
+  },
+  neon: {
+    bg: '#1A0B2E',
+    text: '#F5E9FF',
+    dim: '#D2B8FF',
+    accent: '#2EF2E0',
+    off: '#3A2560',
+  },
+  lava: {
+    bg: '#2A0E08',
+    text: '#FFEDE3',
+    dim: '#FFBFA0',
+    accent: '#FFB000',
+    off: '#5A2416',
+  },
+  legend: {
+    bg: '#0D1B3D',
+    text: '#FFF6D6',
+    dim: '#E6CF8F',
+    accent: '#F2C230',
+    off: '#24396B',
+  },
 }
 
-// A handheld-console screen: fixed colours, whatever the app theme.
-const SCREEN = 'rounded-lg bg-[#12261B] text-[#E8F0C8] p-5 sm:p-8 mb-4'
-const DIM = 'text-[#C4D97A]'
-const GOLD = 'text-[#F2C230]'
+function skinStyle(skin: SkinId) {
+  const colors = SKIN_COLORS[skin]
+  return {
+    '--rc-bg': colors.bg,
+    '--rc-text': colors.text,
+    '--rc-dim': colors.dim,
+    '--rc-accent': colors.accent,
+    '--rc-off': colors.off,
+  } as CSSProperties
+}
+
+const SCREEN =
+  'mb-4 rounded-lg bg-[var(--rc-bg)] p-5 text-[var(--rc-text)] sm:p-8'
+const DIM = 'text-[var(--rc-dim)]'
+const ACCENT = 'text-[var(--rc-accent)]'
+const PRIMARY_BUTTON =
+  'h-12 rounded-none bg-[var(--rc-accent)] text-base font-bold text-[var(--rc-bg)] hover:bg-[var(--rc-text)] focus-visible:ring-[var(--rc-accent)]'
+const SECONDARY_BUTTON =
+  'h-12 rounded-none border-2 border-[var(--rc-text)] bg-transparent text-base font-bold text-[var(--rc-text)] hover:bg-[var(--rc-text)] hover:text-[var(--rc-bg)] focus-visible:ring-[var(--rc-accent)]'
 const HP_BLOCKS = 20
 
 const ACHIEVEMENT_ICONS: Record<AchievementKind, LucideIcon> = {
@@ -53,56 +103,74 @@ const ACHIEVEMENT_ICONS: Record<AchievementKind, LucideIcon> = {
   categoryMaster: Star,
 }
 
+type Money = (amount: number) => string
+
 export function RecapPageClient() {
   const { groupId, group } = useCurrentGroup()
   const { data } = trpc.groups.stats.recap.useQuery({ groupId })
+  const locale = useLocale()
 
   if (!data || !group) return <RecapSkeleton />
-  if (!data.recap) return <EmptyRecap groupId={groupId} />
+
+  const currency = getCurrencyFromGroup(group)
+  const money = (amount: number) => formatCurrency(currency, amount, locale)
+  const { recap, legacy, nextRun } = data
 
   return (
-    <RecapScreen
-      recap={data.recap}
-      currency={getCurrencyFromGroup(group)}
-      groupName={group.name}
-    />
+    <section
+      className={SCREEN}
+      style={skinStyle(legacy.skin)}
+      aria-labelledby="recap-title"
+    >
+      {recap ? (
+        <RunSummary
+          recap={recap}
+          legacy={legacy}
+          groupName={group.name}
+          money={money}
+        />
+      ) : (
+        <EmptyRun groupId={groupId} legacy={legacy} />
+      )}
+      <Unlocks legacy={legacy} played={!!recap} hasNextRun={!!nextRun} />
+      {/* An empty run must be played before the next one is offered. */}
+      {recap && <NextRun legacy={legacy} nextRun={nextRun} money={money} />}
+      {recap && <RunDetails recap={recap} money={money} />}
+      {legacy.runNumber >= 2 && <Legacy legacy={legacy} money={money} />}
+      {recap && <ShareButton groupName={group.name} legacy={legacy} />}
+    </section>
   )
 }
 
-function RecapScreen({
+function RunSummary({
   recap,
-  currency,
+  legacy,
   groupName,
+  money,
 }: {
   recap: TripRecap
-  currency: Currency
+  legacy: CrewLegacy
   groupName: string
+  money: Money
 }) {
   const t = useTranslations('Recap')
-  const tCategories = useTranslations('Categories')
   const locale = useLocale()
-  const money = (amount: number) => formatCurrency(currency, amount, locale)
   const date = (value: string) =>
     formatDateOnly(new Date(value), locale, { dateStyle: 'medium' })
-  const category = recap.topCategory
-    ? tCategories(`${recap.topCategory.grouping}.${recap.topCategory.name}`)
-    : null
   const over = isTripOver(recap.lastDate, new Date().toISOString().slice(0, 10))
-  const hpFilled = Math.max(
-    1,
-    Math.round((recap.boss.percentOfTotal / 100) * HP_BLOCKS),
-  )
 
   return (
-    <section className={SCREEN} aria-labelledby="recap-title">
+    <>
       <h2
         id="recap-title"
         className={cn(
-          pixel.className,
-          'text-4xl sm:text-5xl leading-none motion-safe:animate-recap-reveal',
+          pixel,
+          'text-4xl leading-none motion-safe:animate-recap-reveal sm:text-5xl',
         )}
       >
-        {over ? t('levelComplete') : t('ongoing')}
+        {over
+          ? t('runOver', { run: legacy.runNumber })
+          : t('runOngoing', { run: legacy.runNumber })}
       </h2>
       <p className="mt-3 text-lg font-semibold">{groupName}</p>
       <p className={cn('text-sm', DIM)}>
@@ -110,9 +178,9 @@ function RecapScreen({
       </p>
       {!over && <p className={cn('mt-2 text-sm', DIM)}>{t('ongoingHint')}</p>}
 
-      <div className="mt-6 flex items-baseline justify-between gap-4 border-y-2 border-dashed border-[#8BAC0F] py-3">
-        <span className={pixel.className}>{t('score')}</span>
-        <span className={cn('text-3xl font-black tabular-nums', GOLD)}>
+      <div className="mt-6 flex items-baseline justify-between gap-4 border-y-2 border-dashed border-[var(--rc-dim)] py-3">
+        <span className={pixel}>{t('score')}</span>
+        <span className={cn('text-3xl font-black tabular-nums', ACCENT)}>
           {money(recap.total)}
         </span>
       </div>
@@ -124,10 +192,185 @@ function RecapScreen({
           perPerson: money(recap.perPerson),
         })}
       </p>
+    </>
+  )
+}
 
-      <h3 className={cn(pixel.className, 'mt-8 text-xl')}>
-        {t('Boss.heading')}
-      </h3>
+function Unlocks({
+  legacy,
+  played,
+  hasNextRun,
+}: {
+  legacy: CrewLegacy
+  played: boolean
+  hasNextRun: boolean
+}) {
+  const t = useTranslations('Recap.Unlocks')
+  // This run unlocked the skin only if it was played itself.
+  const justUnlocked = played
+    ? legacy.unlocks.find(({ run }) => run > 1 && run === legacy.playedRuns)
+    : undefined
+  // Once the next run has started, it carries the progress: no nudge here.
+  const showProgress = justUnlocked || !hasNextRun
+
+  return (
+    <>
+      <h3 className={cn(pixel, 'mt-8 text-xl')}>{t('heading')}</h3>
+      <ol className="mt-3 grid grid-cols-4 gap-2">
+        {legacy.unlocks.map(({ id, run, unlocked }) => {
+          const colors = SKIN_COLORS[id]
+          const current = id === legacy.skin
+          return (
+            <li
+              key={id}
+              className="flex flex-col items-center gap-1 text-center"
+            >
+              <span
+                className={cn(
+                  'flex h-14 w-full items-center justify-center border-2',
+                  current
+                    ? 'border-[var(--rc-accent)]'
+                    : 'border-[var(--rc-off)]',
+                )}
+                style={
+                  unlocked
+                    ? { backgroundColor: colors.bg }
+                    : { backgroundColor: 'var(--rc-off)' }
+                }
+              >
+                {unlocked ? (
+                  <span
+                    aria-hidden="true"
+                    className="h-5 w-5"
+                    style={{ backgroundColor: colors.accent }}
+                  />
+                ) : (
+                  <Lock
+                    className={cn('h-5 w-5', DIM)}
+                    aria-label={t('locked')}
+                  />
+                )}
+              </span>
+              <span className="text-sm font-semibold">{t(`skins.${id}`)}</span>
+              <span className={cn('text-xs', DIM)}>{t('run', { run })}</span>
+            </li>
+          )
+        })}
+      </ol>
+      {showProgress && (
+        <p
+          className={cn(
+            'mt-3',
+            justUnlocked ? cn(ACCENT, 'font-semibold') : DIM,
+          )}
+        >
+          {justUnlocked
+            ? t('justUnlocked', { skin: t(`skins.${justUnlocked.id}`) })
+            : legacy.nextUnlock
+              ? t('next', {
+                  runsLeft: legacy.nextUnlock.runsLeft,
+                  skin: t(`skins.${legacy.nextUnlock.id}`),
+                })
+              : t('allDone')}
+        </p>
+      )}
+    </>
+  )
+}
+
+function NextRun({
+  legacy,
+  nextRun,
+  money,
+}: {
+  legacy: CrewLegacy
+  nextRun: { id: string; name: string } | null
+  money: Money
+}) {
+  const t = useTranslations('Recap.Next')
+  const { toast } = useToast()
+  const { groupId, group } = useCurrentGroup()
+  const { mutateAsync } = trpc.groups.create.useMutation()
+  const utils = trpc.useUtils()
+  const router = useRouter()
+  const [starting, setStarting] = useState(false)
+  const next = legacy.runNumber + 1
+
+  if (nextRun) {
+    return (
+      <div className="mt-6 border-2 border-[var(--rc-accent)] p-4">
+        <p>{t('started', { run: next, name: nextRun.name })}</p>
+        <Button asChild className={cn(PRIMARY_BUTTON, 'mt-3 w-full')}>
+          <Link href={`/groups/${nextRun.id}`}>
+            <Play className="mr-2 h-4 w-4" />
+            {t('open', { run: next })}
+          </Link>
+        </Button>
+      </div>
+    )
+  }
+
+  const start = async () => {
+    if (!group) return
+    setStarting(true)
+    try {
+      const { groupId: newGroupId } = await mutateAsync({
+        previousGroupId: groupId,
+        groupFormValues: {
+          name: t('name', { name: legacy.firstName, run: next }).slice(0, 50),
+          information: '',
+          currency: group.currency,
+          currencyCode: group.currencyCode,
+          participants: group.participants.map(({ name }) => ({ name })),
+        },
+      })
+      await utils.groups.invalidate()
+      router.push(`/groups/${newGroupId}`)
+    } catch {
+      setStarting(false)
+      toast({ description: t('error'), variant: 'destructive' })
+    }
+  }
+
+  return (
+    <div className="mt-6 border-2 border-[var(--rc-accent)] p-4">
+      <Button
+        type="button"
+        onClick={start}
+        disabled={starting}
+        className={cn(PRIMARY_BUTTON, 'w-full')}
+      >
+        <Play className="mr-2 h-4 w-4" />
+        {t('cta', { run: next })}
+      </Button>
+      <p className={cn('mt-3 text-sm', DIM)}>{t('hint')}</p>
+      {legacy.record && (
+        <p className="mt-1 text-sm font-semibold">
+          {t('record', { amount: money(legacy.record.perPersonPerDay) })}
+        </p>
+      )}
+    </div>
+  )
+}
+
+function RunDetails({ recap, money }: { recap: TripRecap; money: Money }) {
+  const t = useTranslations('Recap')
+  const tCategories = useTranslations('Categories')
+  const category = recap.topCategory
+    ? tCategories(`${recap.topCategory.grouping}.${recap.topCategory.name}`)
+    : null
+  const hpFilled = Math.max(
+    1,
+    Math.round((recap.boss.percentOfTotal / 100) * HP_BLOCKS),
+  )
+  const hp = t('Boss.hp', {
+    amount: money(recap.boss.amount),
+    percent: recap.boss.percentOfTotal,
+  })
+
+  return (
+    <>
+      <h3 className={cn(pixel, 'mt-8 text-xl')}>{t('Boss.heading')}</h3>
       <p className="mt-1">
         {t('Boss.text', {
           title: recap.boss.title,
@@ -136,10 +379,7 @@ function RecapScreen({
       </p>
       <div
         role="img"
-        aria-label={t('Boss.hp', {
-          amount: money(recap.boss.amount),
-          percent: recap.boss.percentOfTotal,
-        })}
+        aria-label={hp}
         className="mt-3 grid grid-cols-[repeat(20,minmax(0,1fr))] gap-[3px]"
       >
         {Array.from({ length: HP_BLOCKS }, (_, index) => (
@@ -147,16 +387,13 @@ function RecapScreen({
             key={index}
             className={cn(
               'h-3',
-              index < hpFilled ? 'bg-[#F2C230]' : 'bg-[#2C4A33]',
+              index < hpFilled ? 'bg-[var(--rc-accent)]' : 'bg-[var(--rc-off)]',
             )}
           />
         ))}
       </div>
       <p className={cn('mt-2 text-sm', DIM)} aria-hidden="true">
-        {t('Boss.hp', {
-          amount: money(recap.boss.amount),
-          percent: recap.boss.percentOfTotal,
-        })}
+        {hp}
       </p>
       {recap.topCategory && category && (
         <p className="mt-4">
@@ -168,9 +405,7 @@ function RecapScreen({
         </p>
       )}
 
-      <h3 className={cn(pixel.className, 'mt-8 text-xl')}>
-        {t('Achievements.heading')}
-      </h3>
+      <h3 className={cn(pixel, 'mt-8 text-xl')}>{t('Achievements.heading')}</h3>
       <ul className="mt-3 flex flex-col gap-3">
         {groupAchievementsByPlayer(recap.achievements).map((player) => (
           <PlayerRow
@@ -183,9 +418,7 @@ function RecapScreen({
           />
         ))}
       </ul>
-
-      <RecapActions groupName={groupName} />
-    </section>
+    </>
   )
 }
 
@@ -199,7 +432,7 @@ function PlayerRow({
   participantId: string
   name: string
   achievements: Achievement[]
-  money: (amount: number) => string
+  money: Money
   category: string | null
 }) {
   const t = useTranslations('Recap.Achievements')
@@ -211,8 +444,8 @@ function PlayerRow({
       <span
         aria-hidden="true"
         className={cn(
-          pixel.className,
-          'flex h-10 w-10 shrink-0 items-center justify-center bg-[#F2C230] text-xl text-[#12261B]',
+          pixel,
+          'flex h-10 w-10 shrink-0 items-center justify-center bg-[var(--rc-accent)] text-xl text-[var(--rc-bg)]',
         )}
       >
         {name.slice(0, 1)}
@@ -221,12 +454,12 @@ function PlayerRow({
         <p className="flex flex-wrap items-center gap-2 font-semibold">
           {name}
           {activeUser === participantId && (
-            <span className="bg-[#E8F0C8] px-1.5 py-0.5 text-xs font-bold text-[#12261B]">
+            <span className="bg-[var(--rc-text)] px-1.5 py-0.5 text-xs font-bold text-[var(--rc-bg)]">
               {t('you')}
             </span>
           )}
           {achievements.length > 1 && (
-            <span className={cn(pixel.className, 'text-sm', GOLD)}>
+            <span className={cn(pixel, 'text-sm', ACCENT)}>
               {t('combo', { count: achievements.length })}
             </span>
           )}
@@ -242,7 +475,7 @@ function PlayerRow({
             return (
               <li key={achievement.kind} className="flex items-start gap-2">
                 <Icon
-                  className={cn('mt-1 h-4 w-4 shrink-0', GOLD)}
+                  className={cn('mt-1 h-4 w-4 shrink-0', ACCENT)}
                   aria-hidden="true"
                 />
                 <span>
@@ -260,18 +493,61 @@ function PlayerRow({
   )
 }
 
-function RecapActions({ groupName }: { groupName: string }) {
+function Legacy({ legacy, money }: { legacy: CrewLegacy; money: Money }) {
+  const t = useTranslations('Recap.Legacy')
+  const stats = [
+    { label: t('runs'), value: String(legacy.runNumber) },
+    { label: t('days'), value: String(legacy.daysTogether) },
+    { label: t('spent'), value: money(legacy.spentTogether) },
+  ]
+
+  return (
+    <>
+      <h3 className={cn(pixel, 'mt-8 text-xl')}>{t('heading')}</h3>
+      <dl className="mt-3 grid grid-cols-3 gap-3">
+        {stats.map(({ label, value }) => (
+          <div key={label}>
+            <dt className={cn('text-xs', DIM)}>{label}</dt>
+            <dd className="text-lg font-black tabular-nums">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      {legacy.record && (
+        <p className="mt-3">
+          {t('record', {
+            amount: money(legacy.record.perPersonPerDay),
+            run: legacy.record.runNumber,
+          })}
+          {legacy.isNewRecord && (
+            <span
+              className={cn(
+                pixel,
+                'ml-2 bg-[var(--rc-accent)] px-1.5 text-sm text-[var(--rc-bg)]',
+              )}
+            >
+              {t('newRecord')}
+            </span>
+          )}
+        </p>
+      )}
+    </>
+  )
+}
+
+function ShareButton({
+  groupName,
+  legacy,
+}: {
+  groupName: string
+  legacy: CrewLegacy
+}) {
   const t = useTranslations('Recap')
   const { toast } = useToast()
-  const { groupId, group } = useCurrentGroup()
-  const { mutateAsync, isPending } = trpc.groups.create.useMutation()
-  const utils = trpc.useUtils()
-  const router = useRouter()
-  const [starting, setStarting] = useState(false)
+  const { groupId } = useCurrentGroup()
 
   const share = async () => {
     const url = `${window.location.origin}/groups/${groupId}/recap`
-    const text = t('shareText', { name: groupName })
+    const text = t('shareText', { run: legacy.runNumber, name: groupName })
     if (navigator.share) {
       try {
         await navigator.share({ text, url })
@@ -284,80 +560,47 @@ function RecapActions({ groupName }: { groupName: string }) {
     toast({ description: t('linkCopied') })
   }
 
-  const newGame = async () => {
-    if (!group) return
-    setStarting(true)
-    try {
-      const { groupId: newGroupId } = await mutateAsync({
-        groupFormValues: {
-          name: t('newGameName', { name: group.name }).slice(0, 50),
-          information: '',
-          currency: group.currency,
-          currencyCode: group.currencyCode,
-          participants: group.participants.map(({ name }) => ({ name })),
-        },
-      })
-      await utils.groups.invalidate()
-      router.push(`/groups/${newGroupId}`)
-    } catch {
-      setStarting(false)
-      toast({ description: t('newGameError'), variant: 'destructive' })
-    }
-  }
-
   return (
-    <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-start">
-      <Button
-        type="button"
-        onClick={share}
-        className="h-12 rounded-none bg-[#F2C230] text-base font-bold text-[#12261B] hover:bg-[#E8F0C8] focus-visible:ring-[#F2C230]"
-      >
-        <Share2 className="mr-2 h-4 w-4" />
-        {t('share')}
-      </Button>
-      <div className="flex flex-col gap-1">
-        <Button
-          type="button"
-          variant="outline"
-          onClick={newGame}
-          disabled={isPending || starting}
-          className="h-12 rounded-none border-2 border-[#E8F0C8] bg-transparent text-base font-bold text-[#E8F0C8] hover:bg-[#E8F0C8] hover:text-[#12261B] focus-visible:ring-[#F2C230]"
-        >
-          <Gamepad2 className="mr-2 h-4 w-4" />
-          {t('newGame')}
-        </Button>
-        <p className={cn('text-xs', DIM)}>{t('newGameHint')}</p>
-      </div>
-    </div>
+    <Button
+      type="button"
+      onClick={share}
+      className={cn(SECONDARY_BUTTON, 'mt-8 w-full sm:w-auto')}
+    >
+      <Share2 className="mr-2 h-4 w-4" />
+      {t('share')}
+    </Button>
   )
 }
 
-function EmptyRecap({ groupId }: { groupId: string }) {
+function EmptyRun({
+  groupId,
+  legacy,
+}: {
+  groupId: string
+  legacy: CrewLegacy
+}) {
   const t = useTranslations('Recap.Empty')
 
   return (
-    <section className={SCREEN}>
-      <h2 className={cn(pixel.className, 'text-3xl leading-none')}>
-        {t('title')}
+    <>
+      <h2 id="recap-title" className={cn(pixel, 'text-3xl leading-none')}>
+        {t('title', { run: legacy.runNumber })}
       </h2>
       <p className={cn('mt-3', DIM)}>{t('text')}</p>
-      <Button
-        asChild
-        className="mt-6 h-12 rounded-none bg-[#F2C230] text-base font-bold text-[#12261B] hover:bg-[#E8F0C8]"
-      >
+      <Button asChild className={cn(PRIMARY_BUTTON, 'mt-6')}>
         <Link href={`/groups/${groupId}/expenses/create`}>{t('cta')}</Link>
       </Button>
-    </section>
+    </>
   )
 }
 
 function RecapSkeleton() {
   return (
-    <div className={SCREEN}>
-      <Skeleton className="h-10 w-3/4 bg-[#2C4A33]" />
-      <Skeleton className="mt-4 h-5 w-1/3 bg-[#2C4A33]" />
-      <Skeleton className="mt-8 h-12 w-full bg-[#2C4A33]" />
-      <Skeleton className="mt-8 h-24 w-full bg-[#2C4A33]" />
+    <div className={SCREEN} style={skinStyle('console')}>
+      <Skeleton className="h-10 w-3/4 bg-[var(--rc-off)]" />
+      <Skeleton className="mt-4 h-5 w-1/3 bg-[var(--rc-off)]" />
+      <Skeleton className="mt-8 h-12 w-full bg-[var(--rc-off)]" />
+      <Skeleton className="mt-8 h-24 w-full bg-[var(--rc-off)]" />
     </div>
   )
 }
