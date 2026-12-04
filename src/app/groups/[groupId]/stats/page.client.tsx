@@ -13,6 +13,7 @@ import {
 import { StatsRangeSelector } from '@/app/groups/[groupId]/stats/stats-range-selector'
 import { SummaryStats } from '@/app/groups/[groupId]/stats/summary-stats'
 import { Totals } from '@/app/groups/[groupId]/stats/totals'
+import { TripRecapEntry } from '@/app/groups/[groupId]/trip-recap/trip-recap-entry'
 import {
   Card,
   CardContent,
@@ -48,6 +49,7 @@ export function TotalsPageClient() {
 
   return (
     <>
+      <TripRecapEntry />
       <StatsRangeSelector
         period={period}
         customRange={customRange}

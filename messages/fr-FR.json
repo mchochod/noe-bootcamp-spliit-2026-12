@@ -463,5 +463,69 @@
     "other": {
       "heading": "Autres devises"
     }
+  },
+  "TripRecap": {
+    "dialogTitle": "Récap du voyage {group}",
+    "previous": "Carte précédente",
+    "next": "Carte suivante",
+    "close": "Fermer le récap",
+    "progress": "Carte {index} sur {count}",
+    "share": "Partager l'image",
+    "save": "Enregistrer l'image",
+    "saved": "Image enregistrée. Direction la conversation du groupe.",
+    "photoCredit": "Photo : {name} / Unsplash",
+    "shareError": "Impossible de créer l'image. Une capture d'écran fait aussi l'affaire.",
+    "Banner": {
+      "title": "{group}, c'est bouclé.",
+      "text": "Tout le monde est quitte. Votre récap de voyage est prêt.",
+      "open": "Voir le récap",
+      "later": "Plus tard"
+    },
+    "Entry": {
+      "title": "Récap du voyage",
+      "description": "Les chiffres qui finiront dans la conversation du groupe.",
+      "open": "Ouvrir le récap",
+      "locked": "Le récap s'ouvre à partir de 5 dépenses. Encore {count} à ajouter."
+    },
+    "Cards": {
+      "total": {
+        "label": "Le voyage en un chiffre",
+        "text": "Soit {perPerson} par personne en moyenne, sur {count} dépenses."
+      },
+      "topPayer": {
+        "label": "Le mécène du voyage",
+        "text": "a avancé {amount}. Le premier verre du prochain voyage est pour vous."
+      },
+      "biggestExpense": {
+        "label": "La plus grosse ligne",
+        "text": "{title}, payé par {name}."
+      },
+      "topCategory": {
+        "label": "Là où est parti l'argent",
+        "text": "{percent} % du budget, devant {second}.",
+        "textAlone": "{percent} % du budget."
+      },
+      "mostFrequentPayer": {
+        "label": "Toujours la carte à la main",
+        "text": "a payé {count} fois sur {total}. Réflexe ou générosité ?"
+      },
+      "mostFrequentPayerTie": {
+        "big": "Égalité parfaite",
+        "text": "Chacun a payé {count} fois. Groupe exemplaire."
+      },
+      "poster": {
+        "title": "{group}, le récap",
+        "spent": "Dépensé",
+        "perPerson": "Par personne",
+        "topPayer": "Le mécène",
+        "biggest": "Plus grosse ligne",
+        "topCategory": "Poste n° 1",
+        "settled": "Tout le monde est quitte. On remet ça quand ?",
+        "pending": "Encore {count, plural, one {# remboursement} other {# remboursements}} avant de tourner la page.",
+        "stampSettled": "Soldé",
+        "stampPending": "À solder",
+        "seeBalances": "Voir qui doit quoi"
+      }
+    }
   }
 }
