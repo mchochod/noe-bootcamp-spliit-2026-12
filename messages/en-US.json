@@ -421,6 +421,54 @@
       }
     }
   },
+  "Recap": {
+    "title": "Recap",
+    "levelComplete": "Level complete",
+    "ongoing": "Game in progress",
+    "ongoingHint": "The recap fills up as you add expenses. It locks in three days after the last one.",
+    "span": "{from} to {to}",
+    "score": "Score",
+    "meta": "{expenses} expenses, {days, plural, one {# day} other {# days}}, {players, plural, one {# player} other {# players}}. {perPerson} each.",
+    "Boss": {
+      "heading": "Final boss",
+      "text": "{title}, paid by {name}.",
+      "hp": "{amount}, {percent}% of the budget in one hit."
+    },
+    "zone": "Most expensive zone: {category}, {amount} ({percent}% of the budget).",
+    "Achievements": {
+      "heading": "Achievements unlocked",
+      "you": "You",
+      "combo": "Combo x{count}",
+      "sponsor": {
+        "title": "Official sponsor",
+        "value": "{amount} paid"
+      },
+      "quickDraw": {
+        "title": "Fastest wallet in the West",
+        "value": "{count, plural, one {# payment} other {# payments}}"
+      },
+      "bossSlayer": {
+        "title": "Boss slayer",
+        "value": "{amount} in one go"
+      },
+      "categoryMaster": {
+        "title": "{category} main",
+        "value": "{amount} paid"
+      }
+    },
+    "share": "Share the recap",
+    "shareText": "Our {name} trip: level complete.",
+    "linkCopied": "Link copied.",
+    "newGame": "New game",
+    "newGameHint": "Same crew, zero expenses.",
+    "newGameName": "{name} 2: The Return",
+    "newGameError": "The new group couldn't be created. Try again.",
+    "Empty": {
+      "title": "Game too short",
+      "text": "Add at least 3 expenses to unlock the recap.",
+      "cta": "Add an expense"
+    }
+  },
   "Activity": {
     "title": "Activity",
     "description": "Overview of all activity in this group.",

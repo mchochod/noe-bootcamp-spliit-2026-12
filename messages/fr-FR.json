@@ -329,6 +329,54 @@
       "yourShare": "Votre part totale"
     }
   },
+  "Recap": {
+    "title": "Récap",
+    "levelComplete": "Niveau terminé",
+    "ongoing": "Partie en cours",
+    "ongoingHint": "Le récap se remplit au fil des dépenses. Il se fige trois jours après la dernière.",
+    "span": "Du {from} au {to}",
+    "score": "Score",
+    "meta": "{expenses} dépenses, {days, plural, one {# jour} other {# jours}}, {players, plural, one {# joueur} other {# joueurs}}. {perPerson} chacun.",
+    "Boss": {
+      "heading": "Boss final",
+      "text": "{title}, payé par {name}.",
+      "hp": "{amount}, soit {percent} % du budget en un seul coup."
+    },
+    "zone": "Zone la plus chère : {category}, {amount} ({percent} % du budget).",
+    "Achievements": {
+      "heading": "Succès débloqués",
+      "you": "Toi",
+      "combo": "Combo x{count}",
+      "sponsor": {
+        "title": "Sponsor officiel",
+        "value": "{amount} avancés"
+      },
+      "quickDraw": {
+        "title": "Dégaine plus vite que son ombre",
+        "value": "{count, plural, one {# paiement} other {# paiements}}"
+      },
+      "bossSlayer": {
+        "title": "Tueur de boss",
+        "value": "{amount} d'un coup"
+      },
+      "categoryMaster": {
+        "title": "Spécialiste {category}",
+        "value": "{amount} payés"
+      }
+    },
+    "share": "Partager le récap",
+    "shareText": "Notre partie à {name} est terminée. Voici le récap :",
+    "linkCopied": "Lien copié.",
+    "newGame": "Nouvelle partie",
+    "newGameHint": "Même bande, zéro dépense.",
+    "newGameName": "{name} 2 : le retour",
+    "newGameError": "Le nouveau groupe n'a pas été créé. Réessaie.",
+    "Empty": {
+      "title": "Partie trop courte",
+      "text": "Ajoute au moins 3 dépenses pour débloquer le récap.",
+      "cta": "Ajouter une dépense"
+    }
+  },
   "Activity": {
     "title": "Activité",
     "description": "Vue d'ensemble de toute l'activité dans ce groupe.",

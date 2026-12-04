@@ -3,6 +3,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import {
   Activity,
   BarChart3,
+  Gamepad2,
   Info,
   Receipt,
   Scale,
@@ -28,6 +29,7 @@ export function GroupTabs({ groupId }: Props) {
     { value: 'balances', label: t('Balances.title'), Icon: Scale },
     { value: 'information', label: t('Information.title'), Icon: Info },
     { value: 'stats', label: t('Stats.title'), Icon: BarChart3 },
+    { value: 'recap', label: t('Recap.title'), Icon: Gamepad2 },
     { value: 'activity', label: t('Activity.title'), Icon: Activity },
     { value: 'edit', label: t('Settings.title'), Icon: Settings },
   ]
