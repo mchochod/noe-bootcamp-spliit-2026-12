@@ -567,5 +567,69 @@
     "updateTitle": "Update available",
     "updateDescription": "A new version of Spliit is available.",
     "reload": "Reload"
+  },
+  "TripWrapped": {
+    "title": "Trip credits",
+    "Banner": {
+      "title": "{group}: the credits are ready",
+      "text": "Everyone's settled up. Your trip, as a film.",
+      "cta": "Roll the credits",
+      "dismiss": "Hide"
+    },
+    "Player": {
+      "close": "Close",
+      "hint": "Tap to move on, hold to pause"
+    },
+    "Opening": {
+      "presents": "Spliit presents",
+      "cast": "Starring {names}",
+      "shot": "Shot {dates}",
+      "draft": "Rough cut: the final version is ready once everyone is settled up.",
+      "castCount": "Starring {count} travelers"
+    },
+    "Budget": {
+      "role": "Production budget",
+      "text": "{expenses, plural, one {# expense} other {# expenses}} over {days, plural, one {# day} other {# days}}."
+    },
+    "Producer": {
+      "role": "Executive producer",
+      "text": "Put in {amount}, more than anyone."
+    },
+    "LineProducer": {
+      "role": "Line producer",
+      "text": "Picked up the bill {count, plural, one {# time} other {# times}}."
+    },
+    "Biggest": {
+      "role": "Most expensive shot",
+      "text": "Financed by {name}."
+    },
+    "Category": {
+      "role": "Biggest line item",
+      "text": "{percent} of the budget."
+    },
+    "You": {
+      "role": "Your part",
+      "text": "Your share of the budget. You fronted {paid}.",
+      "telegramHeader": "Telegram",
+      "telegramLine": "Your share {share} stop"
+    },
+    "Finale": {
+      "end": "The End",
+      "sequel": "Sequel in development",
+      "text": "Shared AI subscriptions, flat bills, dinners, the next trip: same cast, same group, no spreadsheet.",
+      "addExpense": "Add an expense",
+      "newGroup": "New group",
+      "replay": "Watch again"
+    },
+    "Share": {
+      "button": "Share the credits",
+      "text": "{group}: the end credits. Made with Spliit.",
+      "copied": "Link copied"
+    },
+    "empty": "No expenses yet. Add the first one and your credits start here.",
+    "statsLink": "Roll the trip credits",
+    "Chapter": {
+      "label": "Part"
+    }
   }
 }

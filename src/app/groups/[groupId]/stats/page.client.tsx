@@ -13,6 +13,7 @@ import {
 import { StatsRangeSelector } from '@/app/groups/[groupId]/stats/stats-range-selector'
 import { SummaryStats } from '@/app/groups/[groupId]/stats/summary-stats'
 import { Totals } from '@/app/groups/[groupId]/stats/totals'
+import { Button } from '@/components/ui/button'
 import {
   Card,
   CardContent,
@@ -23,11 +24,14 @@ import {
 import { useActiveUser } from '@/lib/hooks'
 import { getCurrencyFromGroup } from '@/lib/utils'
 import { trpc } from '@/trpc/client'
+import { Plane } from 'lucide-react'
 import { useTranslations } from 'next-intl'
+import Link from 'next/link'
 import { useState } from 'react'
 
 export function TotalsPageClient() {
   const t = useTranslations('Stats')
+  const tWrapped = useTranslations('TripWrapped')
   const { groupId, group } = useCurrentGroup()
   const activeUser = useActiveUser(groupId)
   const participantId =
@@ -54,6 +58,12 @@ export function TotalsPageClient() {
         onPeriodChange={setPeriod}
         onCustomRangeChange={setCustomRange}
       />
+      <Button asChild variant="outline" className="mb-4 self-start">
+        <Link href={`/groups/${groupId}/wrapped`}>
+          <Plane className="w-4 h-4 mr-2" />
+          {tWrapped('statsLink')}
+        </Link>
+      </Button>
       <SummaryStats summary={data?.summary} currency={currency} />
       <Card className="mb-4">
         <CardHeader>
